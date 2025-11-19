@@ -1,0 +1,18 @@
+// This file is a hack to fix plugins with mismatched Java/Kotlin targets
+def targetPlugins = ['speech_to_text']
+
+gradle.projectsEvaluated {
+    rootProject.allprojects { project ->
+        if (targetPlugins.contains(project.name)) {
+            project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile) {
+                kotlinOptions {
+                    jvmTarget = JavaVersion.VERSION_1_8.toString()
+                }
+            }
+            project.tasks.withType(JavaCompile) {
+                sourceCompatibility = JavaVersion.VERSION_1_8.toString()
+                targetCompatibility = JavaVersion.VERSION_1_8.toString()
+            }
+        }
+    }
+}
