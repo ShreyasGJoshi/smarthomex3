@@ -25,7 +25,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.smarthomex3"
-        minSdk = 23 // 🔥 Hardcoded to fix Firebase issue
+        minSdk = flutter.minSdkVersion // 🔥 Hardcoded to fix Firebase issue
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName

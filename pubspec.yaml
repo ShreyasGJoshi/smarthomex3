@@ -35,8 +35,11 @@ dependencies:
   fl_chart: ^0.66.2
   http: ^1.2.0
 
-  # **NEW**: Added for QR Code generation
+  # QR Code generation
   qr_flutter: ^4.1.0
+
+  # NEW: MQTT for Raspberry Pi communication
+  mqtt_client: ^10.0.0
 
 dev_dependencies:
   flutter_test:

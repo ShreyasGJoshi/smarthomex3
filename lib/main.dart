@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
+
 import 'package:smarthomex3/providers/theme_provider.dart';
 import 'package:smarthomex3/screens/intro_screen.dart';
 import 'package:smarthomex3/screens/login_screen.dart';
@@ -8,14 +9,27 @@ import 'package:smarthomex3/screens/home_screen.dart';
 import 'package:smarthomex3/utils/app_theme.dart';
 import 'package:smarthomex3/firebase_options.dart';
 
+// NEW: import your backend service (with SmartHomeBackend)
+import 'package:smarthomex3/services/backend_service.dart';
+
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => ThemeProvider(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => ThemeProvider(),
+        ),
+        // NEW: MQTT + Pi backend provider
+        ChangeNotifierProvider(
+          create: (_) => SmartHomeBackend()..connect(),
+        ),
+      ],
       child: const SmartHomeXApp(),
     ),
   );
@@ -34,7 +48,7 @@ class SmartHomeXApp extends StatelessWidget {
           theme: buildLightTheme(),
           darkTheme: buildDarkTheme(),
           themeMode: themeProvider.themeMode,
-          // **EDITED**: Set the initial route to always be the intro screen
+          // initial route stays as intro
           initialRoute: '/intro',
           routes: {
             '/intro': (context) => const IntroScreen(),

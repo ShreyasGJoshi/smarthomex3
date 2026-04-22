@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "496781541092",
+    "firebase_url": "https://smarthomex3-d1662-default-rtdb.firebaseio.com",
     "project_id": "smarthomex3-d1662",
     "storage_bucket": "smarthomex3-d1662.firebasestorage.app"
   },
@@ -12,7 +13,20 @@
           "package_name": "com.example.smarthomex3"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "496781541092-m2tcso0tfac3sl0lc48icue5gsfevtcg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.smarthomex3",
+            "certificate_hash": "d6a925ae94c72985c6403c0f80eeb1dd927fb819"
+          }
+        },
+        {
+          "client_id": "496781541092-ijdcsdpn3qrtb2ngofchno4h00c4qj3r.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyAkCjg7Y8ZJc-64hmdkW1xqcL75PkoMCd8"
@@ -20,7 +34,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "496781541092-ijdcsdpn3qrtb2ngofchno4h00c4qj3r.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "496781541092-h14or18l5ftp1dk3fb3mqrgt4b41n27o.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.smarthomex3"
+              }
+            }
+          ]
         }
       }
     }
